@@ -5,7 +5,7 @@ import tseslint from 'typescript-eslint'
 import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig([
-  globalIgnores(['dist', '.next', '.netlify', 'next-env.d.ts']),
+  globalIgnores(['dist', '.next', '.netlify', 'next-env.d.ts', 'sanity.types.ts']),
   {
     files: ['**/*.{ts,tsx}'],
     extends: [

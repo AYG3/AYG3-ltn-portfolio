@@ -4,7 +4,7 @@ A founder portfolio and programme overview built with Next.js, Tailwind CSS, and
 
 ## Local development
 
-Use Node.js 24. With no environment variables, the public site uses the verified programme overview, the existing founder portrait, and official links. The admin route shows its setup state. Inquiries use LTN’s published email address until the hosted form is enabled.
+Use Node.js 24. With no environment variables, the public site uses the verified programme overview, the existing founder portrait, and official links. Inquiries use LTN’s published email address until the hosted form is enabled.
 
 ```sh
 npm ci
@@ -17,9 +17,9 @@ npm run build
 
 ## Connect the CMS
 
-1. In Gilbert’s Sanity account, create a project and a public `production` dataset. Keep Gilbert as the sole member with edit access. A public dataset serves published content, and uploaded media URLs are public. Upload only assets cleared for publication.
-2. Copy `.env.example` to `.env.local`. Set `NEXT_PUBLIC_SANITY_PROJECT_ID` and `NEXT_PUBLIC_SANITY_DATASET`. Create a read-only Viewer API token and set `SANITY_API_READ_TOKEN` to enable owner previews.
-3. In Sanity’s API settings, allow credentials for the local, stable preview, and production origins you use with Studio. Open `/admin` and sign in with the owner account.
+1. The standalone Studio lives in the sibling `../studio` directory. Both apps use project `otg0m0sm` and dataset `production`.
+2. Copy `.env.example` to `.env.local` in this app. Set a server-side Viewer token in `SANITY_API_READ_TOKEN` for draft previews.
+3. Run `npm run dev` in each directory. Open the website at `http://localhost:3000` and sign in to Studio at `http://localhost:3333`. Set `SANITY_STUDIO_PREVIEW_URL` in Studio for a hosted frontend. Configure credentialed CORS for the origins used by Studio and preview. Run `npm run typegen` in Studio after changing schemas or frontend queries.
 4. Start with Site settings and Pages. Publish the sections you edit. Add course examples with verified official links, and publish the single Current cohort document after confirming the intake details with LTN. For a later intake, update that same document.
 5. In the Sanity project, add a webhook to `https://YOUR-SITE/api/revalidate` for Create, Update, and Delete. Leave drafts and versions excluded. Use the filter below, set a random webhook secret, and set the same secret in `SANITY_REVALIDATE_SECRET` on the site. Use `{"_type": _type}` as the projection. Verify that publish and unpublish events refresh public content. The public cache also has a five-minute time-based refresh.
 

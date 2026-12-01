@@ -25,19 +25,19 @@ const storyFields = `
   _id, "slug": slug.current, name, pathway, headline, summary, startingPoint,
   cohortWork, outcome, quote, businessName, image, approved`
 
-export const storiesQuery = `*[_type == "story" && defined(slug.current) && (approved == true || $preview)]
-  | order(_updatedAt desc) {${storyFields}}`
+export const storiesQuery = defineQuery(`*[_type == "story" && defined(slug.current) && (approved == true || $preview)]
+  | order(_updatedAt desc) {${storyFields}}`)
 
-export const storyQuery = `*[_type == "story" && slug.current == $slug && (approved == true || $preview)]
-  [0] {${storyFields}, body}`
+export const storyQuery = defineQuery(`*[_type == "story" && slug.current == $slug && (approved == true || $preview)]
+  [0] {${storyFields}, body}`)
 
 const postFields = `
   _id, "slug": slug.current, title, summary, publishedAt, tags, image`
 
-export const postsQuery = `*[_type == "post" && defined(slug.current)]
-  | order(publishedAt desc, _createdAt desc) {${postFields}}`
+export const postsQuery = defineQuery(`*[_type == "post" && defined(slug.current)]
+  | order(publishedAt desc, _createdAt desc) {${postFields}}`)
 
-export const postQuery = `*[_type == "post" && slug.current == $slug][0] {${postFields}, body}`
+export const postQuery = defineQuery(`*[_type == "post" && slug.current == $slug][0] {${postFields}, body}`)
 
 export const indexQuery = defineQuery(`{
   "stories": *[_type == "story" && approved == true && defined(slug.current)] {
@@ -48,5 +48,5 @@ export const indexQuery = defineQuery(`{
   }
 }`)
 
-export const featuredStoryQuery = `*[_type == "story" && _id == $id && defined(slug.current)
-  && (approved == true || $preview)][0]{${storyFields}}`
+export const featuredStoryQuery = defineQuery(`*[_type == "story" && _id == $id && defined(slug.current)
+  && (approved == true || $preview)][0]{${storyFields}}`)

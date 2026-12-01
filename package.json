@@ -1,8 +1,13 @@
 {
-  "name": "ayg3",
-  "private": true,
+  "name": "ayg3-ltn-portfolio",
   "version": "0.0.0",
+  "private": true,
+  "description": "AYG3's LTN Portfolio",
   "type": "module",
+  "main": "eslint.config.js",
+  "directories": {
+    "test": "tests"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
